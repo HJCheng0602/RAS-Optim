@@ -1,0 +1,108 @@
+{
+  "gpu": "NVIDIA B300 SXM6 AC",
+  "peak_bf16_dense_tflops": 2250.0,
+  "prompt": "A red surfboard lying on a sandy beach near ocean waves",
+  "seed": 42,
+  "results": [
+    {
+      "name": "turboras_rr_50_s5",
+      "description": "TurboRAS-RR 50% (Contiguous RR + Residual Cache + Dynamic Schedule + S1-S5)",
+      "system_tag": "S1_nomask+S2_gqa+S3_xkv+S4a_pack+S4b_triton+S5a_ropecache+S5b_graph",
+      "algo_mode": "residual_cache",
+      "sample_ratio": 0.5,
+      "median_s": 0.8020638059824705,
+      "mean_s": 0.8029321684502065,
+      "times_s": [
+        0.800597176887095,
+        0.8026628161314875,
+        0.8074552821926773,
+        0.8018817610573024,
+        0.8020638059824705
+      ],
+      "est_tflops": 589.06825,
+      "overall_mfu_pct": 32.641805945901645,
+      "peak_mem_gb": 12.138262271881104,
+      "gpu_kernel_sum_ms": 769.3660500000001,
+      "gpu_kernel_union_ms": 767.769228515625,
+      "cpu_gap_ms": 34.29457746684557,
+      "cpu_gap_pct": 4.275791677800144,
+      "kernel_count": 23131,
+      "captured_graphs": 8
+    },
+    {
+      "name": "turboras_rr_35_s5",
+      "description": "TurboRAS-RR 35% (Contiguous RR + Progressive 4-Bucket Decay + S1-S5)",
+      "system_tag": "S1_nomask+S2_gqa+S3_xkv+S4a_pack+S4b_triton+S5a_ropecache+S5b_graph",
+      "algo_mode": "residual_cache",
+      "sample_ratio": 0.35,
+      "median_s": 0.6738195039797574,
+      "mean_s": 0.6739376845769585,
+      "times_s": [
+        0.6755476170219481,
+        0.672793144825846,
+        0.6740998059976846,
+        0.6738195039797574,
+        0.673428351059556
+      ],
+      "est_tflops": 460.2051875,
+      "overall_mfu_pct": 30.35466288536425,
+      "peak_mem_gb": 11.999090671539307,
+      "gpu_kernel_sum_ms": 625.4581049999999,
+      "gpu_kernel_union_ms": 624.9973125,
+      "cpu_gap_ms": 48.82219147975741,
+      "cpu_gap_pct": 7.24558894353763,
+      "kernel_count": 23080,
+      "captured_graphs": 5
+    },
+    {
+      "name": "turboras_rr_25_s5",
+      "description": "TurboRAS-RR 25% (Contiguous RR + Progressive 4-Bucket Decay + S1-S5)",
+      "system_tag": "S1_nomask+S2_gqa+S3_xkv+S4a_pack+S4b_triton+S5a_ropecache+S5b_graph",
+      "algo_mode": "residual_cache",
+      "sample_ratio": 0.25,
+      "median_s": 0.5985573811922222,
+      "mean_s": 0.60008453768678,
+      "times_s": [
+        0.5978397980798036,
+        0.6012174009811133,
+        0.5985573811922222,
+        0.6051208761055022,
+        0.5976872320752591
+      ],
+      "est_tflops": 386.428625,
+      "overall_mfu_pct": 28.693331826176344,
+      "peak_mem_gb": 11.967834949493408,
+      "gpu_kernel_sum_ms": 549.317792,
+      "gpu_kernel_union_ms": 548.85315625,
+      "cpu_gap_ms": 49.704224942222254,
+      "cpu_gap_pct": 8.304003342707107,
+      "kernel_count": 23083,
+      "captured_graphs": 5
+    },
+    {
+      "name": "turboras_rr_15_s5",
+      "description": "TurboRAS-RR 15% (Contiguous RR + Progressive 4-Bucket Decay + S1-S5)",
+      "system_tag": "S1_nomask+S2_gqa+S3_xkv+S4a_pack+S4b_triton+S5a_ropecache+S5b_graph",
+      "algo_mode": "residual_cache",
+      "sample_ratio": 0.15,
+      "median_s": 0.5315722289960831,
+      "mean_s": 0.5305149734020234,
+      "times_s": [
+        0.532022271072492,
+        0.5272538280114532,
+        0.5323015220928937,
+        0.5315722289960831,
+        0.5294250168371946
+      ],
+      "est_tflops": 320.5215625,
+      "overall_mfu_pct": 26.79862114821417,
+      "peak_mem_gb": 11.941959857940674,
+      "gpu_kernel_sum_ms": 472.661653,
+      "gpu_kernel_union_ms": 472.197326171875,
+      "cpu_gap_ms": 59.374902824208164,
+      "cpu_gap_pct": 11.16967734306633,
+      "kernel_count": 23077,
+      "captured_graphs": 5
+    }
+  ]
+}

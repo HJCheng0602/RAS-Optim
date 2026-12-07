@@ -1,0 +1,156 @@
+{
+  "name": "turboras_bayer_35_s5",
+  "description": "TurboRAS-Bayer 35% (2D Bayer round-robin + residual cache + S1-S5)",
+  "gpu": "NVIDIA B300 SXM6 AC",
+  "count": 64,
+  "mean_seconds": 0.673498157015274,
+  "median_seconds": 0.673572946107015,
+  "p90_seconds": 0.6755878459662199,
+  "peak_allocated_gb": 11.91232442855835,
+  "metadata": {
+    "algo": {
+      "mode": "residual_cache",
+      "sample_ratio": 0.35,
+      "num_steps": 30,
+      "start_step": 4,
+      "end_step": 30,
+      "reset_steps": [
+        12,
+        22
+      ],
+      "schedule_type": "static",
+      "skip_num_step": 0,
+      "skip_num_step_length": 4,
+      "bucket_align": 128,
+      "stage_splits": [
+        24
+      ],
+      "stage_ratio_multipliers": null,
+      "shared_stage_indices": false,
+      "scoring": "bayer_rr",
+      "feature_stride": 72,
+      "age_weight": 0.25,
+      "overdue_age": 3,
+      "starvation_scale": 0.1,
+      "high_ratio": 1.0,
+      "fresh_output_head": true
+    },
+    "system": {
+      "omit_image_mask": true,
+      "native_gqa": true,
+      "cache_cross_kv": true,
+      "pack_weights": true,
+      "triton_fused_ops": true,
+      "eliminate_host_sync_rope": true,
+      "cuda_graphs": true,
+      "torch_compile": false,
+      "torch_compile_mode": "reduce-overhead"
+    },
+    "system_tag": "S1_nomask+S2_gqa+S3_xkv+S4a_pack+S4b_triton+S5a_ropecache+S5b_graph",
+    "schedule": {
+      "mean_active_ratio_all_steps": 0.475,
+      "mean_active_ratio_sparse_steps": 0.34375,
+      "num_dense_steps": 6,
+      "num_sparse_steps": 24,
+      "unique_token_buckets": [
+        1408,
+        4096
+      ],
+      "num_unique_buckets": 2,
+      "active_tokens_by_step_stage": [
+        [
+          4096
+        ],
+        [
+          4096
+        ],
+        [
+          4096
+        ],
+        [
+          4096
+        ],
+        [
+          1408
+        ],
+        [
+          1408
+        ],
+        [
+          1408
+        ],
+        [
+          1408
+        ],
+        [
+          1408
+        ],
+        [
+          1408
+        ],
+        [
+          1408
+        ],
+        [
+          1408
+        ],
+        [
+          4096
+        ],
+        [
+          1408
+        ],
+        [
+          1408
+        ],
+        [
+          1408
+        ],
+        [
+          1408
+        ],
+        [
+          1408
+        ],
+        [
+          1408
+        ],
+        [
+          1408
+        ],
+        [
+          1408
+        ],
+        [
+          1408
+        ],
+        [
+          4096
+        ],
+        [
+          1408
+        ],
+        [
+          1408
+        ],
+        [
+          1408
+        ],
+        [
+          1408
+        ],
+        [
+          1408
+        ],
+        [
+          1408
+        ],
+        [
+          1408
+        ]
+      ]
+    },
+    "captured_cuda_graphs": 2,
+    "stage_residual_cache_bytes": 37748736
+  }
+}

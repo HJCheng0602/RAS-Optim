@@ -1,0 +1,2545 @@
+{
+  "count": 64,
+  "ref_dir": "/workspace/vsa-sparse-test/quality1000-20261119",
+  "dense_dir": "/workspace/vsa-sparse-test/quality1000-20261119/dense",
+  "groups": {
+    "ras50_s1": {
+      "CLIP_cosine_x100": {
+        "mean": 30.93224012851715,
+        "ci95": [
+          30.05275181978941,
+          31.82923821210861
+        ]
+      },
+      "paired_CLIP_delta_vs_dense": {
+        "mean": 0.07668676972389221,
+        "ci95": [
+          -0.3084781266748905,
+          0.4375692464411259
+        ]
+      },
+      "LPIPS_vs_dense": {
+        "mean": 0.21097097778692842,
+        "ci95": [
+          0.19207323999726214,
+          0.22998044242849572
+        ]
+      },
+      "LPIPS_quantiles": {
+        "0.1": 0.1025934711098671,
+        "0.5": 0.2160935401916504,
+        "0.9": 0.3070966392755509,
+        "0.95": 0.3249919548630714
+      },
+      "generation": {
+        "name": "ras50_s1",
+        "description": "Official Microsoft RAS 50% (dynamic delta=256, S1 nomask)",
+        "gpu": "NVIDIA B300 SXM6 AC",
+        "count": 64,
+        "mean_seconds": 1.6398874627957412,
+        "median_seconds": 1.62919063156005,
+        "p90_seconds": 1.644780683098361,
+        "peak_allocated_gb": 10.096853256225586,
+        "metadata": {
+          "algo": {
+            "mode": "ras_orig",
+            "sample_ratio": 0.5,
+            "num_steps": 30,
+            "start_step": 4,
+            "end_step": 30,
+            "reset_steps": [
+              12,
+              22
+            ],
+            "schedule_type": "ras_dynamic",
+            "skip_num_step": 256,
+            "skip_num_step_length": 4,
+            "bucket_align": 128,
+            "stage_splits": [
+              24
+            ],
+            "stage_ratio_multipliers": null,
+            "shared_stage_indices": false,
+            "scoring": "drift_age",
+            "feature_stride": 72,
+            "age_weight": 0.25,
+            "overdue_age": 3,
+            "starvation_scale": 0.1,
+            "high_ratio": 1.0,
+            "fresh_output_head": true
+          },
+          "system": {
+            "omit_image_mask": true,
+            "native_gqa": false,
+            "cache_cross_kv": false,
+            "pack_weights": false,
+            "triton_fused_ops": false,
+            "eliminate_host_sync_rope": false,
+            "cuda_graphs": false,
+            "torch_compile": false,
+            "torch_compile_mode": "reduce-overhead"
+          },
+          "skip_token_num_list": [
+            0,
+            0,
+            0,
+            0,
+            1280,
+            1280,
+            1280,
+            1280,
+            1536,
+            1536,
+            1536,
+            1536,
+            0,
+            1792,
+            1792,
+            1792,
+            2048,
+            2048,
+            2048,
+            2048,
+            2304,
+            2304,
+            0,
+            2304,
+            2560,
+            2560,
+            2560,
+            2560,
+            2816,
+            2816
+          ]
+        }
+      }
+    },
+    "ras50_starvation_fix_s1": {
+      "CLIP_cosine_x100": {
+        "mean": 30.911707490682602,
+        "ci95": [
+          30.033547604829074,
+          31.81325029283762
+        ]
+      },
+      "paired_CLIP_delta_vs_dense": {
+        "mean": 0.05615413188934326,
+        "ci95": [
+          -0.32124366238713264,
+          0.3674630671739577
+        ]
+      },
+      "LPIPS_vs_dense": {
+        "mean": 0.14307197713060305,
+        "ci95": [
+          0.12954907328385162,
+          0.15749895216722506
+        ]
+      },
+      "LPIPS_quantiles": {
+        "0.1": 0.05868431702256203,
+        "0.5": 0.14497503638267517,
+        "0.9": 0.19822425842285157,
+        "0.95": 0.21923241391777987
+      },
+      "generation": {
+        "name": "ras50_starvation_fix_s1",
+        "description": "Ablation A1: Official RAS 50% with anti-starvation sign bug fixed",
+        "gpu": "NVIDIA B300 SXM6 AC",
+        "count": 64,
+        "mean_seconds": 1.5849282189847145,
+        "median_seconds": 1.5845211205305532,
+        "p90_seconds": 1.5887626740150154,
+        "peak_allocated_gb": 10.121206283569336,
+        "metadata": {
+          "algo": {
+            "mode": "ras_starvation_fix",
+            "sample_ratio": 0.5,
+            "num_steps": 30,
+            "start_step": 4,
+            "end_step": 30,
+            "reset_steps": [
+              12,
+              22
+            ],
+            "schedule_type": "ras_dynamic",
+            "skip_num_step": 256,
+            "skip_num_step_length": 4,
+            "bucket_align": 128,
+            "stage_splits": [
+              24
+            ],
+            "stage_ratio_multipliers": null,
+            "shared_stage_indices": false,
+            "scoring": "drift_age",
+            "feature_stride": 72,
+            "age_weight": 0.25,
+            "overdue_age": 3,
+            "starvation_scale": 0.1,
+            "high_ratio": 1.0,
+            "fresh_output_head": true
+          },
+          "system": {
+            "omit_image_mask": true,
+            "native_gqa": false,
+            "cache_cross_kv": false,
+            "pack_weights": false,
+            "triton_fused_ops": false,
+            "eliminate_host_sync_rope": false,
+            "cuda_graphs": false,
+            "torch_compile": false,
+            "torch_compile_mode": "reduce-overhead"
+          },
+          "skip_token_num_list": [
+            0,
+            0,
+            0,
+            0,
+            1280,
+            1280,
+            1280,
+            1280,
+            1536,
+            1536,
+            1536,
+            1536,
+            0,
+            1792,
+            1792,
+            1792,
+            2048,
+            2048,
+            2048,
+            2048,
+            2304,
+            2304,
+            0,
+            2304,
+            2560,
+            2560,
+            2560,
+            2560,
+            2816,
+            2816
+          ]
+        }
+      }
+    },
+    "rc1_ras_score_50_s1": {
+      "CLIP_cosine_x100": {
+        "mean": 30.877674341201782,
+        "ci95": [
+          30.025041153281926,
+          31.76031305193901
+        ]
+      },
+      "paired_CLIP_delta_vs_dense": {
+        "mean": 0.02212098240852356,
+        "ci95": [
+          -0.324723794311285,
+          0.286293964833021
+        ]
+      },
+      "LPIPS_vs_dense": {
+        "mean": 0.13329804193926975,
+        "ci95": [
+          0.11828090938652167,
+          0.1485421141333063
+        ]
+      },
+      "LPIPS_quantiles": {
+        "0.1": 0.04827225133776665,
+        "0.5": 0.1436663717031479,
+        "0.9": 0.20315899699926376,
+        "0.95": 0.2304610453546047
+      },
+      "generation": {
+        "name": "rc1_ras_score_50_s1",
+        "description": "Ablation A2: Single-stage residual cache + fresh head + RAS std scoring (50%)",
+        "gpu": "NVIDIA B300 SXM6 AC",
+        "count": 64,
+        "mean_seconds": 1.6147506093220727,
+        "median_seconds": 1.611155579565093,
+        "p90_seconds": 1.6150471570435911,
+        "peak_allocated_gb": 10.159319400787354,
+        "metadata": {
+          "algo": {
+            "mode": "residual_cache",
+            "sample_ratio": 0.5,
+            "num_steps": 30,
+            "start_step": 4,
+            "end_step": 30,
+            "reset_steps": [
+              12,
+              22
+            ],
+            "schedule_type": "ras_dynamic",
+            "skip_num_step": 256,
+            "skip_num_step_length": 4,
+            "bucket_align": 128,
+            "stage_splits": [
+              24
+            ],
+            "stage_ratio_multipliers": null,
+            "shared_stage_indices": false,
+            "scoring": "ras_std",
+            "feature_stride": 72,
+            "age_weight": 0.25,
+            "overdue_age": 3,
+            "starvation_scale": 0.1,
+            "high_ratio": 1.0,
+            "fresh_output_head": true
+          },
+          "system": {
+            "omit_image_mask": true,
+            "native_gqa": false,
+            "cache_cross_kv": false,
+            "pack_weights": false,
+            "triton_fused_ops": false,
+            "eliminate_host_sync_rope": false,
+            "cuda_graphs": false,
+            "torch_compile": false,
+            "torch_compile_mode": "reduce-overhead"
+          },
+          "system_tag": "S1_nomask",
+          "schedule": {
+            "mean_active_ratio_all_steps": 0.6125,
+            "mean_active_ratio_sparse_steps": 0.515625,
+            "num_dense_steps": 6,
+            "num_sparse_steps": 24,
+            "unique_token_buckets": [
+              1280,
+              1536,
+              1792,
+              2048,
+              2304,
+              2560,
+              2816,
+              4096
+            ],
+            "num_unique_buckets": 8,
+            "active_tokens_by_step_stage": [
+              [
+                4096
+              ],
+              [
+                4096
+              ],
+              [
+                4096
+              ],
+              [
+                4096
+              ],
+              [
+                2816
+              ],
+              [
+                2816
+              ],
+              [
+                2816
+              ],
+              [
+                2816
+              ],
+              [
+                2560
+              ],
+              [
+                2560
+              ],
+              [
+                2560
+              ],
+              [
+                2560
+              ],
+              [
+                4096
+              ],
+              [
+                2304
+              ],
+              [
+                2304
+              ],
+              [
+                2304
+              ],
+              [
+                2048
+              ],
+              [
+                2048
+              ],
+              [
+                2048
+              ],
+              [
+                2048
+              ],
+              [
+                1792
+              ],
+              [
+                1792
+              ],
+              [
+                4096
+              ],
+              [
+                1792
+              ],
+              [
+                1536
+              ],
+              [
+                1536
+              ],
+              [
+                1536
+              ],
+              [
+                1536
+              ],
+              [
+                1280
+              ],
+              [
+                1280
+              ]
+            ]
+          },
+          "captured_cuda_graphs": 0,
+          "stage_residual_cache_bytes": 37748736
+        }
+      }
+    },
+    "rc1_drift_only_50_s1": {
+      "CLIP_cosine_x100": {
+        "mean": 30.779789239168167,
+        "ci95": [
+          29.92658573612571,
+          31.687349805980922
+        ]
+      },
+      "paired_CLIP_delta_vs_dense": {
+        "mean": -0.07576411962509155,
+        "ci95": [
+          -0.36297663375735284,
+          0.1843725897371768
+        ]
+      },
+      "LPIPS_vs_dense": {
+        "mean": 0.11645575374132022,
+        "ci95": [
+          0.10615815982891945,
+          0.127443901328661
+        ]
+      },
+      "LPIPS_quantiles": {
+        "0.1": 0.05832439586520195,
+        "0.5": 0.1128532774746418,
+        "0.9": 0.16537311375141145,
+        "0.95": 0.1706069193780422
+      },
+      "generation": {
+        "name": "rc1_drift_only_50_s1",
+        "description": "Ablation A3a: Single-stage residual cache + drift scoring only (no age/overdue)",
+        "gpu": "NVIDIA B300 SXM6 AC",
+        "count": 64,
+        "mean_seconds": 1.6110872178505815,
+        "median_seconds": 1.609965574578382,
+        "p90_seconds": 1.6165259550325572,
+        "peak_allocated_gb": 10.166872501373291,
+        "metadata": {
+          "algo": {
+            "mode": "residual_cache",
+            "sample_ratio": 0.5,
+            "num_steps": 30,
+            "start_step": 4,
+            "end_step": 30,
+            "reset_steps": [
+              12,
+              22
+            ],
+            "schedule_type": "ras_dynamic",
+            "skip_num_step": 256,
+            "skip_num_step_length": 4,
+            "bucket_align": 128,
+            "stage_splits": [
+              24
+            ],
+            "stage_ratio_multipliers": null,
+            "shared_stage_indices": false,
+            "scoring": "drift_only",
+            "feature_stride": 72,
+            "age_weight": 0.0,
+            "overdue_age": 0,
+            "starvation_scale": 0.1,
+            "high_ratio": 1.0,
+            "fresh_output_head": true
+          },
+          "system": {
+            "omit_image_mask": true,
+            "native_gqa": false,
+            "cache_cross_kv": false,
+            "pack_weights": false,
+            "triton_fused_ops": false,
+            "eliminate_host_sync_rope": false,
+            "cuda_graphs": false,
+            "torch_compile": false,
+            "torch_compile_mode": "reduce-overhead"
+          },
+          "system_tag": "S1_nomask",
+          "schedule": {
+            "mean_active_ratio_all_steps": 0.6125,
+            "mean_active_ratio_sparse_steps": 0.515625,
+            "num_dense_steps": 6,
+            "num_sparse_steps": 24,
+            "unique_token_buckets": [
+              1280,
+              1536,
+              1792,
+              2048,
+              2304,
+              2560,
+              2816,
+              4096
+            ],
+            "num_unique_buckets": 8,
+            "active_tokens_by_step_stage": [
+              [
+                4096
+              ],
+              [
+                4096
+              ],
+              [
+                4096
+              ],
+              [
+                4096
+              ],
+              [
+                2816
+              ],
+              [
+                2816
+              ],
+              [
+                2816
+              ],
+              [
+                2816
+              ],
+              [
+                2560
+              ],
+              [
+                2560
+              ],
+              [
+                2560
+              ],
+              [
+                2560
+              ],
+              [
+                4096
+              ],
+              [
+                2304
+              ],
+              [
+                2304
+              ],
+              [
+                2304
+              ],
+              [
+                2048
+              ],
+              [
+                2048
+              ],
+              [
+                2048
+              ],
+              [
+                2048
+              ],
+              [
+                1792
+              ],
+              [
+                1792
+              ],
+              [
+                4096
+              ],
+              [
+                1792
+              ],
+              [
+                1536
+              ],
+              [
+                1536
+              ],
+              [
+                1536
+              ],
+              [
+                1536
+              ],
+              [
+                1280
+              ],
+              [
+                1280
+              ]
+            ]
+          },
+          "captured_cuda_graphs": 0,
+          "stage_residual_cache_bytes": 37748736
+        }
+      }
+    },
+    "rc1_age_only_50_s1": {
+      "CLIP_cosine_x100": {
+        "mean": 30.920871943235397,
+        "ci95": [
+          30.09951408728957,
+          31.792044866085053
+        ]
+      },
+      "paired_CLIP_delta_vs_dense": {
+        "mean": 0.06531858444213867,
+        "ci95": [
+          -0.08503450602293014,
+          0.21138961911201473
+        ]
+      },
+      "LPIPS_vs_dense": {
+        "mean": 0.06830131000606343,
+        "ci95": [
+          0.06054016809503082,
+          0.07615606715844478
+        ]
+      },
+      "LPIPS_quantiles": {
+        "0.1": 0.02184921968728304,
+        "0.5": 0.0675644688308239,
+        "0.9": 0.11566012650728227,
+        "0.95": 0.12835172489285465
+      },
+      "generation": {
+        "name": "rc1_age_only_50_s1",
+        "description": "Ablation A3b: Single-stage residual cache + pure age round-robin (50%)",
+        "gpu": "NVIDIA B300 SXM6 AC",
+        "count": 64,
+        "mean_seconds": 1.612735511331266,
+        "median_seconds": 1.6126857654890046,
+        "p90_seconds": 1.6216709681320935,
+        "peak_allocated_gb": 10.167849063873291,
+        "metadata": {
+          "algo": {
+            "mode": "residual_cache",
+            "sample_ratio": 0.5,
+            "num_steps": 30,
+            "start_step": 4,
+            "end_step": 30,
+            "reset_steps": [
+              12,
+              22
+            ],
+            "schedule_type": "ras_dynamic",
+            "skip_num_step": 256,
+            "skip_num_step_length": 4,
+            "bucket_align": 128,
+            "stage_splits": [
+              24
+            ],
+            "stage_ratio_multipliers": null,
+            "shared_stage_indices": false,
+            "scoring": "age_round_robin",
+            "feature_stride": 72,
+            "age_weight": 0.25,
+            "overdue_age": 3,
+            "starvation_scale": 0.1,
+            "high_ratio": 1.0,
+            "fresh_output_head": true
+          },
+          "system": {
+            "omit_image_mask": true,
+            "native_gqa": false,
+            "cache_cross_kv": false,
+            "pack_weights": false,
+            "triton_fused_ops": false,
+            "eliminate_host_sync_rope": false,
+            "cuda_graphs": false,
+            "torch_compile": false,
+            "torch_compile_mode": "reduce-overhead"
+          },
+          "system_tag": "S1_nomask",
+          "schedule": {
+            "mean_active_ratio_all_steps": 0.6125,
+            "mean_active_ratio_sparse_steps": 0.515625,
+            "num_dense_steps": 6,
+            "num_sparse_steps": 24,
+            "unique_token_buckets": [
+              1280,
+              1536,
+              1792,
+              2048,
+              2304,
+              2560,
+              2816,
+              4096
+            ],
+            "num_unique_buckets": 8,
+            "active_tokens_by_step_stage": [
+              [
+                4096
+              ],
+              [
+                4096
+              ],
+              [
+                4096
+              ],
+              [
+                4096
+              ],
+              [
+                2816
+              ],
+              [
+                2816
+              ],
+              [
+                2816
+              ],
+              [
+                2816
+              ],
+              [
+                2560
+              ],
+              [
+                2560
+              ],
+              [
+                2560
+              ],
+              [
+                2560
+              ],
+              [
+                4096
+              ],
+              [
+                2304
+              ],
+              [
+                2304
+              ],
+              [
+                2304
+              ],
+              [
+                2048
+              ],
+              [
+                2048
+              ],
+              [
+                2048
+              ],
+              [
+                2048
+              ],
+              [
+                1792
+              ],
+              [
+                1792
+              ],
+              [
+                4096
+              ],
+              [
+                1792
+              ],
+              [
+                1536
+              ],
+              [
+                1536
+              ],
+              [
+                1536
+              ],
+              [
+                1536
+              ],
+              [
+                1280
+              ],
+              [
+                1280
+              ]
+            ]
+          },
+          "captured_cuda_graphs": 0,
+          "stage_residual_cache_bytes": 37748736
+        }
+      }
+    },
+    "rc1_50_s1": {
+      "CLIP_cosine_x100": {
+        "mean": 30.79817560315132,
+        "ci95": [
+          29.93926906436682,
+          31.70624525770545
+        ]
+      },
+      "paired_CLIP_delta_vs_dense": {
+        "mean": -0.057377755641937256,
+        "ci95": [
+          -0.36780965924263,
+          0.22499468550086016
+        ]
+      },
+      "LPIPS_vs_dense": {
+        "mean": 0.11014147210516967,
+        "ci95": [
+          0.10009993019120884,
+          0.12101818181545239
+        ]
+      },
+      "LPIPS_quantiles": {
+        "0.1": 0.051996196061372756,
+        "0.5": 0.10779344290494919,
+        "0.9": 0.16191796213388446,
+        "0.95": 0.17155919149518012
+      },
+      "generation": {
+        "name": "rc1_50_s1",
+        "description": "Ours (Algo): Single-stage residual cache + drift/age scoring (50%, S1)",
+        "gpu": "NVIDIA B300 SXM6 AC",
+        "count": 64,
+        "mean_seconds": 1.6139094061363721,
+        "median_seconds": 1.6121092969551682,
+        "p90_seconds": 1.6216166059020907,
+        "peak_allocated_gb": 10.164309024810791,
+        "metadata": {
+          "algo": {
+            "mode": "residual_cache",
+            "sample_ratio": 0.5,
+            "num_steps": 30,
+            "start_step": 4,
+            "end_step": 30,
+            "reset_steps": [
+              12,
+              22
+            ],
+            "schedule_type": "ras_dynamic",
+            "skip_num_step": 256,
+            "skip_num_step_length": 4,
+            "bucket_align": 128,
+            "stage_splits": [
+              24
+            ],
+            "stage_ratio_multipliers": null,
+            "shared_stage_indices": false,
+            "scoring": "drift_age",
+            "feature_stride": 72,
+            "age_weight": 0.25,
+            "overdue_age": 3,
+            "starvation_scale": 0.1,
+            "high_ratio": 1.0,
+            "fresh_output_head": true
+          },
+          "system": {
+            "omit_image_mask": true,
+            "native_gqa": false,
+            "cache_cross_kv": false,
+            "pack_weights": false,
+            "triton_fused_ops": false,
+            "eliminate_host_sync_rope": false,
+            "cuda_graphs": false,
+            "torch_compile": false,
+            "torch_compile_mode": "reduce-overhead"
+          },
+          "system_tag": "S1_nomask",
+          "schedule": {
+            "mean_active_ratio_all_steps": 0.6125,
+            "mean_active_ratio_sparse_steps": 0.515625,
+            "num_dense_steps": 6,
+            "num_sparse_steps": 24,
+            "unique_token_buckets": [
+              1280,
+              1536,
+              1792,
+              2048,
+              2304,
+              2560,
+              2816,
+              4096
+            ],
+            "num_unique_buckets": 8,
+            "active_tokens_by_step_stage": [
+              [
+                4096
+              ],
+              [
+                4096
+              ],
+              [
+                4096
+              ],
+              [
+                4096
+              ],
+              [
+                2816
+              ],
+              [
+                2816
+              ],
+              [
+                2816
+              ],
+              [
+                2816
+              ],
+              [
+                2560
+              ],
+              [
+                2560
+              ],
+              [
+                2560
+              ],
+              [
+                2560
+              ],
+              [
+                4096
+              ],
+              [
+                2304
+              ],
+              [
+                2304
+              ],
+              [
+                2304
+              ],
+              [
+                2048
+              ],
+              [
+                2048
+              ],
+              [
+                2048
+              ],
+              [
+                2048
+              ],
+              [
+                1792
+              ],
+              [
+                1792
+              ],
+              [
+                4096
+              ],
+              [
+                1792
+              ],
+              [
+                1536
+              ],
+              [
+                1536
+              ],
+              [
+                1536
+              ],
+              [
+                1536
+              ],
+              [
+                1280
+              ],
+              [
+                1280
+              ]
+            ]
+          },
+          "captured_cuda_graphs": 0,
+          "stage_residual_cache_bytes": 37748736
+        }
+      }
+    },
+    "rc4_50_s1": {
+      "CLIP_cosine_x100": {
+        "mean": 30.807876020669937,
+        "ci95": [
+          29.941344091296195,
+          31.7262608513236
+        ]
+      },
+      "paired_CLIP_delta_vs_dense": {
+        "mean": -0.04767733812332153,
+        "ci95": [
+          -0.3613044537603855,
+          0.24309367612004273
+        ]
+      },
+      "LPIPS_vs_dense": {
+        "mean": 0.10943448945181444,
+        "ci95": [
+          0.099483322618471,
+          0.12026832996780285
+        ]
+      },
+      "LPIPS_quantiles": {
+        "0.1": 0.05443226210772992,
+        "0.5": 0.10638326033949852,
+        "0.9": 0.1592379614710808,
+        "0.95": 0.1701917342841625
+      },
+      "generation": {
+        "name": "rc4_50_s1",
+        "description": "Four uniform stages residual cache + drift/age scoring (50%, S1)",
+        "gpu": "NVIDIA B300 SXM6 AC",
+        "count": 64,
+        "mean_seconds": 1.6363657186884666,
+        "median_seconds": 1.635123940068297,
+        "p90_seconds": 1.6461205468513072,
+        "peak_allocated_gb": 10.275072574615479,
+        "metadata": {
+          "algo": {
+            "mode": "residual_cache",
+            "sample_ratio": 0.5,
+            "num_steps": 30,
+            "start_step": 4,
+            "end_step": 30,
+            "reset_steps": [
+              12,
+              22
+            ],
+            "schedule_type": "ras_dynamic",
+            "skip_num_step": 256,
+            "skip_num_step_length": 4,
+            "bucket_align": 128,
+            "stage_splits": [
+              6,
+              6,
+              6,
+              6
+            ],
+            "stage_ratio_multipliers": null,
+            "shared_stage_indices": false,
+            "scoring": "drift_age",
+            "feature_stride": 72,
+            "age_weight": 0.25,
+            "overdue_age": 3,
+            "starvation_scale": 0.1,
+            "high_ratio": 1.0,
+            "fresh_output_head": true
+          },
+          "system": {
+            "omit_image_mask": true,
+            "native_gqa": false,
+            "cache_cross_kv": false,
+            "pack_weights": false,
+            "triton_fused_ops": false,
+            "eliminate_host_sync_rope": false,
+            "cuda_graphs": false,
+            "torch_compile": false,
+            "torch_compile_mode": "reduce-overhead"
+          },
+          "system_tag": "S1_nomask",
+          "schedule": {
+            "mean_active_ratio_all_steps": 0.6125,
+            "mean_active_ratio_sparse_steps": 0.515625,
+            "num_dense_steps": 6,
+            "num_sparse_steps": 24,
+            "unique_token_buckets": [
+              1280,
+              1536,
+              1792,
+              2048,
+              2304,
+              2560,
+              2816,
+              4096
+            ],
+            "num_unique_buckets": 8,
+            "active_tokens_by_step_stage": [
+              [
+                4096,
+                4096,
+                4096,
+                4096
+              ],
+              [
+                4096,
+                4096,
+                4096,
+                4096
+              ],
+              [
+                4096,
+                4096,
+                4096,
+                4096
+              ],
+              [
+                4096,
+                4096,
+                4096,
+                4096
+              ],
+              [
+                2816,
+                2816,
+                2816,
+                2816
+              ],
+              [
+                2816,
+                2816,
+                2816,
+                2816
+              ],
+              [
+                2816,
+                2816,
+                2816,
+                2816
+              ],
+              [
+                2816,
+                2816,
+                2816,
+                2816
+              ],
+              [
+                2560,
+                2560,
+                2560,
+                2560
+              ],
+              [
+                2560,
+                2560,
+                2560,
+                2560
+              ],
+              [
+                2560,
+                2560,
+                2560,
+                2560
+              ],
+              [
+                2560,
+                2560,
+                2560,
+                2560
+              ],
+              [
+                4096,
+                4096,
+                4096,
+                4096
+              ],
+              [
+                2304,
+                2304,
+                2304,
+                2304
+              ],
+              [
+                2304,
+                2304,
+                2304,
+                2304
+              ],
+              [
+                2304,
+                2304,
+                2304,
+                2304
+              ],
+              [
+                2048,
+                2048,
+                2048,
+                2048
+              ],
+              [
+                2048,
+                2048,
+                2048,
+                2048
+              ],
+              [
+                2048,
+                2048,
+                2048,
+                2048
+              ],
+              [
+                2048,
+                2048,
+                2048,
+                2048
+              ],
+              [
+                1792,
+                1792,
+                1792,
+                1792
+              ],
+              [
+                1792,
+                1792,
+                1792,
+                1792
+              ],
+              [
+                4096,
+                4096,
+                4096,
+                4096
+              ],
+              [
+                1792,
+                1792,
+                1792,
+                1792
+              ],
+              [
+                1536,
+                1536,
+                1536,
+                1536
+              ],
+              [
+                1536,
+                1536,
+                1536,
+                1536
+              ],
+              [
+                1536,
+                1536,
+                1536,
+                1536
+              ],
+              [
+                1536,
+                1536,
+                1536,
+                1536
+              ],
+              [
+                1280,
+                1280,
+                1280,
+                1280
+              ],
+              [
+                1280,
+                1280,
+                1280,
+                1280
+              ]
+            ]
+          },
+          "captured_cuda_graphs": 0,
+          "stage_residual_cache_bytes": 150994944
+        }
+      }
+    },
+    "rc3_nonuniform_50_s1": {
+      "CLIP_cosine_x100": {
+        "mean": 30.79703587293625,
+        "ci95": [
+          29.934655430912972,
+          31.70737023204565
+        ]
+      },
+      "paired_CLIP_delta_vs_dense": {
+        "mean": -0.05851748585700989,
+        "ci95": [
+          -0.3758735664188862,
+          0.20737898945808395
+        ]
+      },
+      "LPIPS_vs_dense": {
+        "mean": 0.11355256714159623,
+        "ci95": [
+          0.10272779233055189,
+          0.1255281750767608
+        ]
+      },
+      "LPIPS_quantiles": {
+        "0.1": 0.05667538307607174,
+        "0.5": 0.11096096783876419,
+        "0.9": 0.16192311495542527,
+        "0.95": 0.169252535700798
+      },
+      "generation": {
+        "name": "rc3_nonuniform_50_s1",
+        "description": "Depth-nonuniform 3-stage (4/16/4 blocks, edge-heavy 1.3x/0.85x/1.3x budget, avg 50%)",
+        "gpu": "NVIDIA B300 SXM6 AC",
+        "count": 64,
+        "mean_seconds": 1.6321407548348361,
+        "median_seconds": 1.6250794025836512,
+        "p90_seconds": 1.6429049521684647,
+        "peak_allocated_gb": 10.240999698638916,
+        "metadata": {
+          "algo": {
+            "mode": "residual_cache",
+            "sample_ratio": 0.5,
+            "num_steps": 30,
+            "start_step": 4,
+            "end_step": 30,
+            "reset_steps": [
+              12,
+              22
+            ],
+            "schedule_type": "ras_dynamic",
+            "skip_num_step": 256,
+            "skip_num_step_length": 4,
+            "bucket_align": 128,
+            "stage_splits": [
+              4,
+              16,
+              4
+            ],
+            "stage_ratio_multipliers": [
+              1.3,
+              0.85,
+              1.3
+            ],
+            "shared_stage_indices": false,
+            "scoring": "drift_age",
+            "feature_stride": 72,
+            "age_weight": 0.25,
+            "overdue_age": 3,
+            "starvation_scale": 0.1,
+            "high_ratio": 1.0,
+            "fresh_output_head": true
+          },
+          "system": {
+            "omit_image_mask": true,
+            "native_gqa": false,
+            "cache_cross_kv": false,
+            "pack_weights": false,
+            "triton_fused_ops": false,
+            "eliminate_host_sync_rope": false,
+            "cuda_graphs": false,
+            "torch_compile": false,
+            "torch_compile_mode": "reduce-overhead"
+          },
+          "system_tag": "S1_nomask",
+          "schedule": {
+            "mean_active_ratio_all_steps": 0.6116319444444444,
+            "mean_active_ratio_sparse_steps": 0.5145399305555556,
+            "num_dense_steps": 6,
+            "num_sparse_steps": 24,
+            "unique_token_buckets": [
+              1088,
+              1280,
+              1536,
+              1664,
+              1728,
+              1984,
+              2176,
+              2304,
+              2368,
+              2688,
+              3008,
+              3328,
+              3648,
+              4096
+            ],
+            "num_unique_buckets": 14,
+            "active_tokens_by_step_stage": [
+              [
+                4096,
+                4096,
+                4096
+              ],
+              [
+                4096,
+                4096,
+                4096
+              ],
+              [
+                4096,
+                4096,
+                4096
+              ],
+              [
+                4096,
+                4096,
+                4096
+              ],
+              [
+                3648,
+                2368,
+                3648
+              ],
+              [
+                3648,
+                2368,
+                3648
+              ],
+              [
+                3648,
+                2368,
+                3648
+              ],
+              [
+                3648,
+                2368,
+                3648
+              ],
+              [
+                3328,
+                2176,
+                3328
+              ],
+              [
+                3328,
+                2176,
+                3328
+              ],
+              [
+                3328,
+                2176,
+                3328
+              ],
+              [
+                3328,
+                2176,
+                3328
+              ],
+              [
+                4096,
+                4096,
+                4096
+              ],
+              [
+                3008,
+                1984,
+                3008
+              ],
+              [
+                3008,
+                1984,
+                3008
+              ],
+              [
+                3008,
+                1984,
+                3008
+              ],
+              [
+                2688,
+                1728,
+                2688
+              ],
+              [
+                2688,
+                1728,
+                2688
+              ],
+              [
+                2688,
+                1728,
+                2688
+              ],
+              [
+                2688,
+                1728,
+                2688
+              ],
+              [
+                2304,
+                1536,
+                2304
+              ],
+              [
+                2304,
+                1536,
+                2304
+              ],
+              [
+                4096,
+                4096,
+                4096
+              ],
+              [
+                2304,
+                1536,
+                2304
+              ],
+              [
+                1984,
+                1280,
+                1984
+              ],
+              [
+                1984,
+                1280,
+                1984
+              ],
+              [
+                1984,
+                1280,
+                1984
+              ],
+              [
+                1984,
+                1280,
+                1984
+              ],
+              [
+                1664,
+                1088,
+                1664
+              ],
+              [
+                1664,
+                1088,
+                1664
+              ]
+            ]
+          },
+          "captured_cuda_graphs": 0,
+          "stage_residual_cache_bytes": 113246208
+        }
+      }
+    },
+    "turboras_50_s5": {
+      "CLIP_cosine_x100": {
+        "mean": 30.816591143608093,
+        "ci95": [
+          29.946655228734016,
+          31.730587711185215
+        ]
+      },
+      "paired_CLIP_delta_vs_dense": {
+        "mean": -0.038962215185165405,
+        "ci95": [
+          -0.3389780715107918,
+          0.23631703704595558
+        ]
+      },
+      "LPIPS_vs_dense": {
+        "mean": 0.11097382046864368,
+        "ci95": [
+          0.10068635256320704,
+          0.12199060200655366
+        ]
+      },
+      "LPIPS_quantiles": {
+        "0.1": 0.05265212319791317,
+        "0.5": 0.10729389637708664,
+        "0.9": 0.16037576645612717,
+        "0.95": 0.1697762295603752
+      },
+      "generation": {
+        "name": "turboras_50_s5",
+        "description": "TurboRAS 50% Full Co-Design (Residual Cache + S1-S5 Bucketed CUDA Graphs)",
+        "gpu": "NVIDIA B300 SXM6 AC",
+        "count": 64,
+        "mean_seconds": 0.8098783851673943,
+        "median_seconds": 0.8102161278948188,
+        "p90_seconds": 0.8127093119546771,
+        "peak_allocated_gb": 12.159777164459229,
+        "metadata": {
+          "algo": {
+            "mode": "residual_cache",
+            "sample_ratio": 0.5,
+            "num_steps": 30,
+            "start_step": 4,
+            "end_step": 30,
+            "reset_steps": [
+              12,
+              22
+            ],
+            "schedule_type": "ras_dynamic",
+            "skip_num_step": 256,
+            "skip_num_step_length": 4,
+            "bucket_align": 128,
+            "stage_splits": [
+              24
+            ],
+            "stage_ratio_multipliers": null,
+            "shared_stage_indices": false,
+            "scoring": "drift_age",
+            "feature_stride": 72,
+            "age_weight": 0.25,
+            "overdue_age": 3,
+            "starvation_scale": 0.1,
+            "high_ratio": 1.0,
+            "fresh_output_head": true
+          },
+          "system": {
+            "omit_image_mask": true,
+            "native_gqa": true,
+            "cache_cross_kv": true,
+            "pack_weights": true,
+            "triton_fused_ops": true,
+            "eliminate_host_sync_rope": true,
+            "cuda_graphs": true,
+            "torch_compile": false,
+            "torch_compile_mode": "reduce-overhead"
+          },
+          "system_tag": "S1_nomask+S2_gqa+S3_xkv+S4a_pack+S4b_triton+S5a_ropecache+S5b_graph",
+          "schedule": {
+            "mean_active_ratio_all_steps": 0.6125,
+            "mean_active_ratio_sparse_steps": 0.515625,
+            "num_dense_steps": 6,
+            "num_sparse_steps": 24,
+            "unique_token_buckets": [
+              1280,
+              1536,
+              1792,
+              2048,
+              2304,
+              2560,
+              2816,
+              4096
+            ],
+            "num_unique_buckets": 8,
+            "active_tokens_by_step_stage": [
+              [
+                4096
+              ],
+              [
+                4096
+              ],
+              [
+                4096
+              ],
+              [
+                4096
+              ],
+              [
+                2816
+              ],
+              [
+                2816
+              ],
+              [
+                2816
+              ],
+              [
+                2816
+              ],
+              [
+                2560
+              ],
+              [
+                2560
+              ],
+              [
+                2560
+              ],
+              [
+                2560
+              ],
+              [
+                4096
+              ],
+              [
+                2304
+              ],
+              [
+                2304
+              ],
+              [
+                2304
+              ],
+              [
+                2048
+              ],
+              [
+                2048
+              ],
+              [
+                2048
+              ],
+              [
+                2048
+              ],
+              [
+                1792
+              ],
+              [
+                1792
+              ],
+              [
+                4096
+              ],
+              [
+                1792
+              ],
+              [
+                1536
+              ],
+              [
+                1536
+              ],
+              [
+                1536
+              ],
+              [
+                1536
+              ],
+              [
+                1280
+              ],
+              [
+                1280
+              ]
+            ]
+          },
+          "captured_cuda_graphs": 8,
+          "stage_residual_cache_bytes": 37748736
+        }
+      }
+    },
+    "turboras_35_s5": {
+      "CLIP_cosine_x100": {
+        "mean": 30.656337410211563,
+        "ci95": [
+          29.760466910153628,
+          31.591342405229806
+        ]
+      },
+      "paired_CLIP_delta_vs_dense": {
+        "mean": -0.19921594858169556,
+        "ci95": [
+          -0.48426972404122354,
+          0.08749958276748657
+        ]
+      },
+      "LPIPS_vs_dense": {
+        "mean": 0.1839486842509359,
+        "ci95": [
+          0.16889189758221618,
+          0.20017620261060073
+        ]
+      },
+      "LPIPS_quantiles": {
+        "0.1": 0.09652052223682404,
+        "0.5": 0.18264545500278473,
+        "0.9": 0.24774035662412644,
+        "0.95": 0.27351500988006594
+      },
+      "generation": {
+        "name": "turboras_35_s5",
+        "description": "TurboRAS 35% Full Co-Design (Pareto sweet spot: faster than RAS50 & better quality)",
+        "gpu": "NVIDIA B300 SXM6 AC",
+        "count": 64,
+        "mean_seconds": 0.6758422352286289,
+        "median_seconds": 0.6759148419369012,
+        "p90_seconds": 0.6783802700228989,
+        "peak_allocated_gb": 11.927125453948975,
+        "metadata": {
+          "algo": {
+            "mode": "residual_cache",
+            "sample_ratio": 0.35,
+            "num_steps": 30,
+            "start_step": 4,
+            "end_step": 30,
+            "reset_steps": [
+              12,
+              22
+            ],
+            "schedule_type": "static",
+            "skip_num_step": 0,
+            "skip_num_step_length": 4,
+            "bucket_align": 128,
+            "stage_splits": [
+              24
+            ],
+            "stage_ratio_multipliers": null,
+            "shared_stage_indices": false,
+            "scoring": "drift_age",
+            "feature_stride": 72,
+            "age_weight": 0.25,
+            "overdue_age": 4,
+            "starvation_scale": 0.1,
+            "high_ratio": 1.0,
+            "fresh_output_head": true
+          },
+          "system": {
+            "omit_image_mask": true,
+            "native_gqa": true,
+            "cache_cross_kv": true,
+            "pack_weights": true,
+            "triton_fused_ops": true,
+            "eliminate_host_sync_rope": true,
+            "cuda_graphs": true,
+            "torch_compile": false,
+            "torch_compile_mode": "reduce-overhead"
+          },
+          "system_tag": "S1_nomask+S2_gqa+S3_xkv+S4a_pack+S4b_triton+S5a_ropecache+S5b_graph",
+          "schedule": {
+            "mean_active_ratio_all_steps": 0.475,
+            "mean_active_ratio_sparse_steps": 0.34375,
+            "num_dense_steps": 6,
+            "num_sparse_steps": 24,
+            "unique_token_buckets": [
+              1408,
+              4096
+            ],
+            "num_unique_buckets": 2,
+            "active_tokens_by_step_stage": [
+              [
+                4096
+              ],
+              [
+                4096
+              ],
+              [
+                4096
+              ],
+              [
+                4096
+              ],
+              [
+                1408
+              ],
+              [
+                1408
+              ],
+              [
+                1408
+              ],
+              [
+                1408
+              ],
+              [
+                1408
+              ],
+              [
+                1408
+              ],
+              [
+                1408
+              ],
+              [
+                1408
+              ],
+              [
+                4096
+              ],
+              [
+                1408
+              ],
+              [
+                1408
+              ],
+              [
+                1408
+              ],
+              [
+                1408
+              ],
+              [
+                1408
+              ],
+              [
+                1408
+              ],
+              [
+                1408
+              ],
+              [
+                1408
+              ],
+              [
+                1408
+              ],
+              [
+                4096
+              ],
+              [
+                1408
+              ],
+              [
+                1408
+              ],
+              [
+                1408
+              ],
+              [
+                1408
+              ],
+              [
+                1408
+              ],
+              [
+                1408
+              ],
+              [
+                1408
+              ]
+            ]
+          },
+          "captured_cuda_graphs": 2,
+          "stage_residual_cache_bytes": 37748736
+        }
+      }
+    },
+    "turboras_25_s5": {
+      "CLIP_cosine_x100": {
+        "mean": 30.668889075517654,
+        "ci95": [
+          29.75142704769969,
+          31.579771216958758
+        ]
+      },
+      "paired_CLIP_delta_vs_dense": {
+        "mean": -0.18666428327560425,
+        "ci95": [
+          -0.5293387681245804,
+          0.1194878235459327
+        ]
+      },
+      "LPIPS_vs_dense": {
+        "mean": 0.22059212217573076,
+        "ci95": [
+          0.2031680704880273,
+          0.23855063361988868
+        ]
+      },
+      "LPIPS_quantiles": {
+        "0.1": 0.12190707921981812,
+        "0.5": 0.2155861258506775,
+        "0.9": 0.3020289301872254,
+        "0.95": 0.3212042614817619
+      },
+      "generation": {
+        "name": "turboras_25_s5",
+        "description": "TurboRAS 25% Full Co-Design (aggressive sparsity on Pareto curve)",
+        "gpu": "NVIDIA B300 SXM6 AC",
+        "count": 64,
+        "mean_seconds": 0.5886384099867428,
+        "median_seconds": 0.5884440060472116,
+        "p90_seconds": 0.5918201869353652,
+        "peak_allocated_gb": 11.920427799224854,
+        "metadata": {
+          "algo": {
+            "mode": "residual_cache",
+            "sample_ratio": 0.25,
+            "num_steps": 30,
+            "start_step": 4,
+            "end_step": 30,
+            "reset_steps": [
+              12,
+              22
+            ],
+            "schedule_type": "static",
+            "skip_num_step": 0,
+            "skip_num_step_length": 4,
+            "bucket_align": 128,
+            "stage_splits": [
+              24
+            ],
+            "stage_ratio_multipliers": null,
+            "shared_stage_indices": false,
+            "scoring": "drift_age",
+            "feature_stride": 72,
+            "age_weight": 0.25,
+            "overdue_age": 5,
+            "starvation_scale": 0.1,
+            "high_ratio": 1.0,
+            "fresh_output_head": true
+          },
+          "system": {
+            "omit_image_mask": true,
+            "native_gqa": true,
+            "cache_cross_kv": true,
+            "pack_weights": true,
+            "triton_fused_ops": true,
+            "eliminate_host_sync_rope": true,
+            "cuda_graphs": true,
+            "torch_compile": false,
+            "torch_compile_mode": "reduce-overhead"
+          },
+          "system_tag": "S1_nomask+S2_gqa+S3_xkv+S4a_pack+S4b_triton+S5a_ropecache+S5b_graph",
+          "schedule": {
+            "mean_active_ratio_all_steps": 0.4,
+            "mean_active_ratio_sparse_steps": 0.25,
+            "num_dense_steps": 6,
+            "num_sparse_steps": 24,
+            "unique_token_buckets": [
+              1024,
+              4096
+            ],
+            "num_unique_buckets": 2,
+            "active_tokens_by_step_stage": [
+              [
+                4096
+              ],
+              [
+                4096
+              ],
+              [
+                4096
+              ],
+              [
+                4096
+              ],
+              [
+                1024
+              ],
+              [
+                1024
+              ],
+              [
+                1024
+              ],
+              [
+                1024
+              ],
+              [
+                1024
+              ],
+              [
+                1024
+              ],
+              [
+                1024
+              ],
+              [
+                1024
+              ],
+              [
+                4096
+              ],
+              [
+                1024
+              ],
+              [
+                1024
+              ],
+              [
+                1024
+              ],
+              [
+                1024
+              ],
+              [
+                1024
+              ],
+              [
+                1024
+              ],
+              [
+                1024
+              ],
+              [
+                1024
+              ],
+              [
+                1024
+              ],
+              [
+                4096
+              ],
+              [
+                1024
+              ],
+              [
+                1024
+              ],
+              [
+                1024
+              ],
+              [
+                1024
+              ],
+              [
+                1024
+              ],
+              [
+                1024
+              ],
+              [
+                1024
+              ]
+            ]
+          },
+          "captured_cuda_graphs": 2,
+          "stage_residual_cache_bytes": 37748736
+        }
+      }
+    },
+    "turboras_15_s5": {
+      "CLIP_cosine_x100": {
+        "mean": 30.628089159727097,
+        "ci95": [
+          29.734973799437284,
+          31.517033979296684
+        ]
+      },
+      "paired_CLIP_delta_vs_dense": {
+        "mean": -0.2274641990661621,
+        "ci95": [
+          -0.6114336095750332,
+          0.13576766476035085
+        ]
+      },
+      "LPIPS_vs_dense": {
+        "mean": 0.2670439067296684,
+        "ci95": [
+          0.24696608474478127,
+          0.2875149150844663
+        ]
+      },
+      "LPIPS_quantiles": {
+        "0.1": 0.1511774227023125,
+        "0.5": 0.26530370116233826,
+        "0.9": 0.3665328145027161,
+        "0.95": 0.41101519018411625
+      },
+      "generation": {
+        "name": "turboras_15_s5",
+        "description": "TurboRAS 15% Full Co-Design (extreme sparsity benchmark)",
+        "gpu": "NVIDIA B300 SXM6 AC",
+        "count": 64,
+        "mean_seconds": 0.5293904986538109,
+        "median_seconds": 0.5296352463774383,
+        "p90_seconds": 0.5323953288607299,
+        "peak_allocated_gb": 11.913852214813232,
+        "metadata": {
+          "algo": {
+            "mode": "residual_cache",
+            "sample_ratio": 0.15,
+            "num_steps": 30,
+            "start_step": 4,
+            "end_step": 30,
+            "reset_steps": [
+              12,
+              22
+            ],
+            "schedule_type": "static",
+            "skip_num_step": 0,
+            "skip_num_step_length": 4,
+            "bucket_align": 128,
+            "stage_splits": [
+              24
+            ],
+            "stage_ratio_multipliers": null,
+            "shared_stage_indices": false,
+            "scoring": "drift_age",
+            "feature_stride": 72,
+            "age_weight": 0.25,
+            "overdue_age": 7,
+            "starvation_scale": 0.1,
+            "high_ratio": 1.0,
+            "fresh_output_head": true
+          },
+          "system": {
+            "omit_image_mask": true,
+            "native_gqa": true,
+            "cache_cross_kv": true,
+            "pack_weights": true,
+            "triton_fused_ops": true,
+            "eliminate_host_sync_rope": true,
+            "cuda_graphs": true,
+            "torch_compile": false,
+            "torch_compile_mode": "reduce-overhead"
+          },
+          "system_tag": "S1_nomask+S2_gqa+S3_xkv+S4a_pack+S4b_triton+S5a_ropecache+S5b_graph",
+          "schedule": {
+            "mean_active_ratio_all_steps": 0.325,
+            "mean_active_ratio_sparse_steps": 0.15625,
+            "num_dense_steps": 6,
+            "num_sparse_steps": 24,
+            "unique_token_buckets": [
+              640,
+              4096
+            ],
+            "num_unique_buckets": 2,
+            "active_tokens_by_step_stage": [
+              [
+                4096
+              ],
+              [
+                4096
+              ],
+              [
+                4096
+              ],
+              [
+                4096
+              ],
+              [
+                640
+              ],
+              [
+                640
+              ],
+              [
+                640
+              ],
+              [
+                640
+              ],
+              [
+                640
+              ],
+              [
+                640
+              ],
+              [
+                640
+              ],
+              [
+                640
+              ],
+              [
+                4096
+              ],
+              [
+                640
+              ],
+              [
+                640
+              ],
+              [
+                640
+              ],
+              [
+                640
+              ],
+              [
+                640
+              ],
+              [
+                640
+              ],
+              [
+                640
+              ],
+              [
+                640
+              ],
+              [
+                640
+              ],
+              [
+                4096
+              ],
+              [
+                640
+              ],
+              [
+                640
+              ],
+              [
+                640
+              ],
+              [
+                640
+              ],
+              [
+                640
+              ],
+              [
+                640
+              ],
+              [
+                640
+              ]
+            ]
+          },
+          "captured_cuda_graphs": 2,
+          "stage_residual_cache_bytes": 37748736
+        }
+      }
+    },
+    "turboras_nonuniform_35_s5": {
+      "CLIP_cosine_x100": {
+        "mean": 30.71022567152977,
+        "ci95": [
+          29.820595571398734,
+          31.62012300863862
+        ]
+      },
+      "paired_CLIP_delta_vs_dense": {
+        "mean": -0.14532768726348877,
+        "ci95": [
+          -0.4434428639709949,
+          0.13254771307110785
+        ]
+      },
+      "LPIPS_vs_dense": {
+        "mean": 0.18712101847631857,
+        "ci95": [
+          0.17195541495457292,
+          0.20367020617850357
+        ]
+      },
+      "LPIPS_quantiles": {
+        "0.1": 0.10047980546951293,
+        "0.5": 0.18603545427322388,
+        "0.9": 0.25544494688510894,
+        "0.95": 0.2775598809123039
+      },
+      "generation": {
+        "name": "turboras_nonuniform_35_s5",
+        "description": "TurboRAS 35% Depth-Nonuniform (4/16/4 edge-heavy) + S1-S5",
+        "gpu": "NVIDIA B300 SXM6 AC",
+        "count": 64,
+        "mean_seconds": 0.688059934956982,
+        "median_seconds": 0.6878466244088486,
+        "p90_seconds": 0.6901915499474853,
+        "peak_allocated_gb": 12.204465389251709,
+        "metadata": {
+          "algo": {
+            "mode": "residual_cache",
+            "sample_ratio": 0.35,
+            "num_steps": 30,
+            "start_step": 4,
+            "end_step": 30,
+            "reset_steps": [
+              12,
+              22
+            ],
+            "schedule_type": "static",
+            "skip_num_step": 0,
+            "skip_num_step_length": 4,
+            "bucket_align": 128,
+            "stage_splits": [
+              4,
+              16,
+              4
+            ],
+            "stage_ratio_multipliers": [
+              1.35,
+              0.825,
+              1.35
+            ],
+            "shared_stage_indices": false,
+            "scoring": "drift_age",
+            "feature_stride": 72,
+            "age_weight": 0.25,
+            "overdue_age": 4,
+            "starvation_scale": 0.1,
+            "high_ratio": 1.0,
+            "fresh_output_head": true
+          },
+          "system": {
+            "omit_image_mask": true,
+            "native_gqa": true,
+            "cache_cross_kv": true,
+            "pack_weights": true,
+            "triton_fused_ops": true,
+            "eliminate_host_sync_rope": true,
+            "cuda_graphs": true,
+            "torch_compile": false,
+            "torch_compile_mode": "reduce-overhead"
+          },
+          "system_tag": "S1_nomask+S2_gqa+S3_xkv+S4a_pack+S4b_triton+S5a_ropecache+S5b_graph",
+          "schedule": {
+            "mean_active_ratio_all_steps": 0.475,
+            "mean_active_ratio_sparse_steps": 0.34375,
+            "num_dense_steps": 6,
+            "num_sparse_steps": 24,
+            "unique_token_buckets": [
+              1152,
+              1920,
+              4096
+            ],
+            "num_unique_buckets": 3,
+            "active_tokens_by_step_stage": [
+              [
+                4096,
+                4096,
+                4096
+              ],
+              [
+                4096,
+                4096,
+                4096
+              ],
+              [
+                4096,
+                4096,
+                4096
+              ],
+              [
+                4096,
+                4096,
+                4096
+              ],
+              [
+                1920,
+                1152,
+                1920
+              ],
+              [
+                1920,
+                1152,
+                1920
+              ],
+              [
+                1920,
+                1152,
+                1920
+              ],
+              [
+                1920,
+                1152,
+                1920
+              ],
+              [
+                1920,
+                1152,
+                1920
+              ],
+              [
+                1920,
+                1152,
+                1920
+              ],
+              [
+                1920,
+                1152,
+                1920
+              ],
+              [
+                1920,
+                1152,
+                1920
+              ],
+              [
+                4096,
+                4096,
+                4096
+              ],
+              [
+                1920,
+                1152,
+                1920
+              ],
+              [
+                1920,
+                1152,
+                1920
+              ],
+              [
+                1920,
+                1152,
+                1920
+              ],
+              [
+                1920,
+                1152,
+                1920
+              ],
+              [
+                1920,
+                1152,
+                1920
+              ],
+              [
+                1920,
+                1152,
+                1920
+              ],
+              [
+                1920,
+                1152,
+                1920
+              ],
+              [
+                1920,
+                1152,
+                1920
+              ],
+              [
+                1920,
+                1152,
+                1920
+              ],
+              [
+                4096,
+                4096,
+                4096
+              ],
+              [
+                1920,
+                1152,
+                1920
+              ],
+              [
+                1920,
+                1152,
+                1920
+              ],
+              [
+                1920,
+                1152,
+                1920
+              ],
+              [
+                1920,
+                1152,
+                1920
+              ],
+              [
+                1920,
+                1152,
+                1920
+              ],
+              [
+                1920,
+                1152,
+                1920
+              ],
+              [
+                1920,
+                1152,
+                1920
+              ]
+            ]
+          },
+          "captured_cuda_graphs": 6,
+          "stage_residual_cache_bytes": 113246208
+        }
+      }
+    }
+  },
+  "dense_reference_CLIP": {
+    "mean": 30.85555335879326,
+    "ci95": [
+      30.034492249041797,
+      31.702984564751386
+    ]
+  }
+}

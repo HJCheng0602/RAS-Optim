@@ -1,0 +1,50 @@
+{
+  "prompt": "A red surfboard lying on a sandy beach near ocean waves",
+  "seed": 42,
+  "dense_vs_s1": {
+    "dense_s2": {
+      "latent_max_abs_err": 0.0,
+      "latent_mean_abs_err": 0.0,
+      "pixel_max_abs_err": 0,
+      "pixel_mean_abs_err": 0.0,
+      "captured_graphs": 0
+    },
+    "dense_s3": {
+      "latent_max_abs_err": 0.0,
+      "latent_mean_abs_err": 0.0,
+      "pixel_max_abs_err": 0,
+      "pixel_mean_abs_err": 0.0,
+      "captured_graphs": 0
+    },
+    "dense_s4": {
+      "latent_max_abs_err": 1.0595703125,
+      "latent_mean_abs_err": 0.011456666514277458,
+      "pixel_max_abs_err": 116,
+      "pixel_mean_abs_err": 1.8483177820841472,
+      "captured_graphs": 0
+    },
+    "dense_s5": {
+      "latent_max_abs_err": 1.0595703125,
+      "latent_mean_abs_err": 0.011456666514277458,
+      "pixel_max_abs_err": 116,
+      "pixel_mean_abs_err": 1.8483177820841472,
+      "captured_graphs": 1
+    }
+  },
+  "sparse_s5_vs_s1": {
+    "turboras_50_s4": {
+      "latent_max_abs_err": 0.71875,
+      "latent_mean_abs_err": 0.01306166686117649,
+      "pixel_max_abs_err": 126,
+      "pixel_mean_abs_err": 2.309676170349121,
+      "captured_graphs": 0
+    },
+    "turboras_50_s5": {
+      "latent_max_abs_err": 0.71875,
+      "latent_mean_abs_err": 0.01306166686117649,
+      "pixel_max_abs_err": 126,
+      "pixel_mean_abs_err": 2.309676170349121,
+      "captured_graphs": 8
+    }
+  }
+}

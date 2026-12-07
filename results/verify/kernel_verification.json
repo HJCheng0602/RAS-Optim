@@ -1,0 +1,144 @@
+{
+  "gpu": "NVIDIA B300 SXM6 AC",
+  "triton": true,
+  "cases": {
+    "4096": {
+      "rmsnorm_modulate": {
+        "max_abs_err": 0.125,
+        "mean_abs_err": 0.0015015999088063836,
+        "ref_us": 238.78816604614258,
+        "triton_us": 22.144639492034912,
+        "speedup": 10.78311372519887
+      },
+      "gated_res_then_rmsnorm_mod": {
+        "max_abs_err_h": 0.0625,
+        "mean_abs_err_h": 0.0006461222656071186,
+        "max_abs_err_mlp": 0.1875,
+        "mean_abs_err_mlp": 0.0017915107309818268,
+        "ref_us": 486.3292694091797,
+        "triton_us": 47.57760047912598,
+        "speedup": 10.22181161957821
+      },
+      "gated_rmsnorm_residual": {
+        "max_abs_err": 0.0625,
+        "mean_abs_err": 0.0006461222656071186,
+        "ref_us": 252.48031616210938,
+        "triton_us": 37.113919258117676,
+        "speedup": 6.802847050622013
+      },
+      "fp32_swiglu": {
+        "max_abs_err": 0.0,
+        "mean_abs_err": 0.0,
+        "ref_us": 360.4345703125,
+        "triton_us": 47.44160175323486,
+        "speedup": 7.597436785277245
+      },
+      "rope_kv_scatter": {
+        "max_abs_err_q": 0.0,
+        "max_abs_err_k": 0.0,
+        "max_abs_err_v": 0.0,
+        "ref_us": 104.12960052490234,
+        "triton_us": 51.12351894378662,
+        "speedup": 2.036823807832929
+      },
+      "gated_attn_mix": {
+        "max_abs_err": 0.03125,
+        "ref_us": 112.70208358764648,
+        "triton_us": 33.019840717315674,
+        "speedup": 3.413162545285849
+      }
+    },
+    "2048": {
+      "rmsnorm_modulate": {
+        "max_abs_err": 0.125,
+        "mean_abs_err": 0.0015029709320515394,
+        "ref_us": 128.1948757171631,
+        "triton_us": 20.419199466705322,
+        "speedup": 6.278153848596865
+      },
+      "gated_res_then_rmsnorm_mod": {
+        "max_abs_err_h": 0.0625,
+        "mean_abs_err_h": 0.0006501746247522533,
+        "max_abs_err_mlp": 0.125,
+        "mean_abs_err_mlp": 0.001849521417170763,
+        "ref_us": 265.5868721008301,
+        "triton_us": 29.774720668792725,
+        "speedup": 8.919877874091869
+      },
+      "gated_rmsnorm_residual": {
+        "max_abs_err": 0.0625,
+        "mean_abs_err": 0.0006501746247522533,
+        "ref_us": 138.40767860412598,
+        "triton_us": 23.19648027420044,
+        "speedup": 5.966753445696915
+      },
+      "fp32_swiglu": {
+        "max_abs_err": 0.0,
+        "mean_abs_err": 0.0,
+        "ref_us": 187.04608917236328,
+        "triton_us": 25.22239923477173,
+        "speedup": 7.415872194842613
+      },
+      "rope_kv_scatter": {
+        "max_abs_err_q": 0.0,
+        "max_abs_err_k": 0.0,
+        "max_abs_err_v": 0.0,
+        "ref_us": 79.83712196350098,
+        "triton_us": 43.689918518066406,
+        "speedup": 1.8273579963415858
+      },
+      "gated_attn_mix": {
+        "max_abs_err": 0.03125,
+        "ref_us": 56.415038108825684,
+        "triton_us": 20.987839698791504,
+        "speedup": 2.687986897101854
+      }
+    },
+    "1024": {
+      "rmsnorm_modulate": {
+        "max_abs_err": 0.0625,
+        "mean_abs_err": 0.0014855180634185672,
+        "ref_us": 80.03968238830566,
+        "triton_us": 21.583359241485596,
+        "speedup": 3.7083978213391626
+      },
+      "gated_res_then_rmsnorm_mod": {
+        "max_abs_err_h": 0.0625,
+        "mean_abs_err_h": 0.0006456728442572057,
+        "max_abs_err_mlp": 0.1875,
+        "mean_abs_err_mlp": 0.0018849814077839255,
+        "ref_us": 171.21408462524414,
+        "triton_us": 28.27807903289795,
+        "speedup": 6.054657546789453
+      },
+      "gated_rmsnorm_residual": {
+        "max_abs_err": 0.0625,
+        "mean_abs_err": 0.0006456728442572057,
+        "ref_us": 88.37504386901855,
+        "triton_us": 22.870399951934814,
+        "speedup": 3.8641669605582085
+      },
+      "fp32_swiglu": {
+        "max_abs_err": 0.0,
+        "mean_abs_err": 0.0,
+        "ref_us": 90.20544052124023,
+        "triton_us": 17.965439558029175,
+        "speedup": 5.021053909083194
+      },
+      "rope_kv_scatter": {
+        "max_abs_err_q": 0.0,
+        "max_abs_err_k": 0.0,
+        "max_abs_err_v": 0.0,
+        "ref_us": 66.84703826904297,
+        "triton_us": 43.908162117004395,
+        "speedup": 1.5224285200303338
+      },
+      "gated_attn_mix": {
+        "max_abs_err": 0.03125,
+        "ref_us": 34.54080104827881,
+        "triton_us": 20.866239070892334,
+        "speedup": 1.6553438753829868
+      }
+    }
+  }
+}
