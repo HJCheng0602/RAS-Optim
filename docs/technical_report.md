@@ -1,9 +1,10 @@
 # TurboRAS：Lumina-Next-T2I 稀疏推理的算法与系统联合优化报告
 
-- **实验模型**：Lumina-Next-T2I（`Alpha-VLLM/Lumina-Next-SFT-diffusers`，commit `0ee5ec90`，2B 参数，24 层，1024×1024，30 步 FlowMatch Euler，BF16）
-- **对比基线**：Microsoft RAS 官方实现（`microsoft/RAS`，commit `f35782f`），以及三个不同优化程度的稠密基线（Diffusers 默认 `S0`、去冗余掩码 `S1`、全套系统优化 `S5`）
-- **硬件环境**：NVIDIA B300 SXM6 AC（BF16 稠密峰值算力 2250 TFLOP/s），PyTorch 2.10，CUDA 13.0，Triton 3.6
-- **评测数据**：MS-COCO 2017 验证集固定 1,000 条提示词与固定随机种子
+- **目标模型**：Lumina-Next-T2I（`Alpha-VLLM/Lumina-Next-SFT-diffusers`，commit `0ee5ec90`，2B 参数，24 层，1024×1024，30 步 FlowMatch Euler，BF16）
+- **对比基线**：Microsoft RAS 官方实现（`microsoft/RAS`，commit `f35782f`）及稠密基线（`S0` / `S1` / `S5`）
+- **硬件与软件**：NVIDIA B300 SXM6 AC（BF16 稠密峰值算力 2250 TFLOP/s，288 GB HBM3e），CUDA 13.0，PyTorch 2.10，Triton 3.6，Diffusers 0.31.0，Transformers 4.46
+- **评测数据**：MS-COCO 2017 验证集固定 1,000 条提示词（`N = 1000`），配合 64 图受控消融清单（`N = 64`）
+- **配套跨模型报告**：5 款 2026 年开源多模态 DiT（FLUX.2-klein-4B、ERNIE-Image、Qwen-Image-2.1 2K、Kandinsky-6.0 视频、MiniMax-H3-Image 35B）横向实测与分析已单独成篇，见 [`docs/cross_model_2026_report.md`](cross_model_2026_report.md)（PDF 版：[`docs/cross_model_2026_report.pdf`](cross_model_2026_report.pdf)）
 
 ---
 
@@ -41,6 +42,7 @@ RAS 的思路很直观：扩散模型做 30 步去噪时，并不是整张图上
 
 - **TurboRAS-RR 50%** 只要 0.813 秒，速度是官方 RAS 50% 的正好 2 倍，同时 FID 退化幅度从 +8.13% 缩到 +1.38%，LPIPS 从 0.2246 降到 0.0760（少了三分之二）。
 - **TurboRAS-RR 15%** 压到 0.521 秒/图（比原生 Diffusers 快 8.63 倍，比官方 RAS 50% 快 3.13 倍），它的 FID（73.76）、sFID（84.82）和 LPIPS（0.2225）依然每一项都比官方 RAS 50% 更好。
+- **跨 5 款 2026 年开源多模态 DiT 实测已单独成篇**：我们将核心算法进一步迁移到 2026 年发布的 5 款图像与视频 DiT（涵盖 FLUX.2-klein-4B、ERNIE-Image、Qwen-Image-2.1 2K、Kandinsky-6.0-Lite 3D 视频、MiniMax-H3-Image 35B 6 步蒸馏），`TurboRAS-RR` 在全部 6/6 模型上均优于 `Drift+Age` 与 2D/3D 棋盘格轮询，完整数据、硬件瓶颈拆解与视觉画廊请直接查看独立报告 [`docs/cross_model_2026_report.md`](cross_model_2026_report.md)（PDF 版：[`docs/cross_model_2026_report.pdf`](cross_model_2026_report.pdf)）。
 
 ---
 
@@ -264,12 +266,12 @@ metric *= torch.exp(self.drop_cnt * ras_manager.MANAGER.starvation_scale)
 
 ## 5. 不足与后续可做的方向
 
-做完这轮实验，有几个边界和短板需要如实说明：
+做完这套实验后，仍有几个局限和工程空间需要如实说明：
 
-1. **小样本 FID 的数值口径**：这次评测用了 1,000 张 COCO 验证集图片（稠密参考 FID = 68.38）。因为 FID 在样本量偏小时会系统性偏高，所以表里的绝对 FID 数字**不能直接拿去和论文里 10,000 张或 30,000 张图算出来的绝对值对比**；不过同一份 1,000 图清单里各方法之间的相对变化（`ΔFID%`）、sFID 和成对 LPIPS 是严格可比的。
-2. **只完整验证了一个模型家族**：目前代码和实验都围绕 Lumina-Next-T2I（Next-DiT + GQA + 复数 RoPE）展开。这套方法（单阶段残差缓存、`contig_rr`、渐进 4 桶、零同步 RoPE 和分桶 CUDA Graph）在原理上可以直接搬到 SD3、FLUX.1 或视频生成 DiT（序列更长、注意力占比更高，预计收益会更明显），但跨模型实测还没做，留作后续工作。
-3. **非 DiT 部分的固定开销开始凸显**：在 `TurboRAS-RR 15%` 跑到 521 ms 时，24 层 Transformer 本身只剩约 360 ms 了，剩下的约 160 ms 主要花在 VAE 解码（约 50 ms，受限于 GroupNorm 带宽）、Gemma-2B 文本编码（约 35 ms）以及外层调度循环上。如果想继续往 0.35 秒以内压，下一步就得动 VAE（比如融合 GroupNorm+SiLU 或做异步解码重叠）。另外 Triton 算子的分块大小目前是针对 B300 调的，换到 H200 或其他架构上还可以再做一次自适应调优。
-4. **显存多占了约 1.8–2.7 GB**：因为保留了打包后的权重副本、36 MiB 残差缓存和 CUDA Graph 静态缓冲，峰值显存从 `Dense S1` 的 9.69 GB 涨到了 11.51–12.45 GB。在数据中心卡上没压力，但如果要部署到 12–16 GB 的消费级显卡上，需要把打包前的原权重释放掉来省显存。
+1. **跨模型泛化验证已拆出独立报告**：本报告完整聚焦于 Lumina-Next-T2I（Next-DiT + GQA + 复数 RoPE）的算法消融与 S0–S5 系统联合优化。关于这套方法迁移到 5 款 2026 年开源多模态 DiT（`FLUX.2-klein-4B`、`ERNIE-Image`、`Qwen-Image-2.1`、`Kandinsky-6.0-Lite`、`MiniMax-H3-Image`）的完整实测、三类 B300 硬件瓶颈分析与逐模型画廊，请查阅独立报告 [`docs/cross_model_2026_report.md`](cross_model_2026_report.md)（[`docs/cross_model_2026_report.pdf`](cross_model_2026_report.pdf)）。
+2. **千图 FID 的数值口径**：1,000 张图片计算的 COCO FID 绝对值会比 30,000 张标准口径系统性偏高（稠密参考图自身为 68.38），这是样本量决定的统计特性，所以看绝对值没有意义，应重点关注同一 1,000 张清单上的相对涨幅（`ΔFID%`）、sFID、成对 LPIPS 和视觉抽检。
+3. **非 DiT 部分的固定开销开始成为主瓶颈**：在 `TurboRAS-RR 15%` 压到 521 ms 时，VAE 解码、Gemma 文本编码器和外层循环已经占了大约 160 ms。想继续往下压总耗时，下一步需要动 VAE（比如融合 GroupNorm+SiLU、浅层蒸馏 VAE 或把解码流水线化）。另外 6 个 Triton 算子的分块大小目前是针对 B300 调的，换到 H200 或其他架构上还可以再做一次自适应调优。
+4. **显存占用略有增加**：完整 S5 栈因为保留了打包后的权重副本、36 MiB 残差缓存和 CUDA Graph 静态缓冲，峰值显存从 `Dense S1` 的 9.69 GB 涨到了 11.51–12.45 GB。在数据中心卡上完全没有压力，如果后续要部署到 16 GB 消费级显卡，可以把打包前的原权重及时释放掉。
 
 ---
 
@@ -277,32 +279,25 @@ metric *= torch.exp(self.drop_cnt * ras_manager.MANAGER.starvation_scale)
 
 ### 6.1 实验版本锁定
 
-- **硬件与基础栈**：NVIDIA B300 SXM6 AC，CUDA 13.0，Python 3.10，PyTorch 2.10，Triton 3.6，Diffusers 0.31.0，Transformers 4.46
-- **权重与基线**：`Alpha-VLLM/Lumina-Next-SFT-diffusers`（`0ee5ec90043acf5cb41fe96274af36eb7fad8d95`），`microsoft/RAS`（`f35782f`）
+- **硬件**：NVIDIA B300 SXM6 AC（288 GB HBM3e）
+- **软件栈**：CUDA 13.0，Python 3.10，PyTorch 2.10，Triton 3.6，Diffusers 0.31.0，Transformers 4.46
+- **模型与基线**：`Alpha-VLLM/Lumina-Next-SFT-diffusers`（`0ee5ec90`），基线 `microsoft/RAS`（`f35782f`）
 
 ### 6.2 复现命令
 
 ```bash
-# 0. 初始化环境（复用 EFS 缓存）
 bash scripts/setup_env.sh
 export PYTHONPATH=/tmp/microsoft-ras/src:$PYTHONPATH
 PY=/tmp/turboras-env/bin/python
 EFS=/workspace/vsa-sparse-test
 
-# 1. 校验 6 个 Triton 算子精度、微基准及端到端等价性
 $PY scripts/verify_correctness.py --out results/verify
-# 2. 跑 S0 -> S5 系统瀑布与 CPU 空洞 / MFU 剖面
 $PY scripts/run_sys_waterfall.py --out results/waterfall --save-traces
-# 3. 跑 24 层 × 30 步敏感度诊断
 $PY scripts/run_sensitivity.py --manifest $EFS/quality1000-20261119/manifest.json --out results/sensitivity
-
-# 4. 跑 N=64 受控算法归因消融
 $PY scripts/run_experiment.py --manifest $EFS/quality1000-20261119/manifest.json \
   --out results/ablation64 --count 64 \
   --presets ras50_s1 ras50_starvation_fix_s1 rc1_ras_score_50_s1 rc1_drift_only_50_s1 \
             rc1_age_only_50_s1 rc1_50_s1 rc4_50_s1 rc3_nonuniform_50_s1 rc1_bayer_50_s1 turboras_rr_50_s5
-
-# 5. 跑 COCO 1,000 全量生成与 FID / sFID / CLIP / LPIPS 评测
 $PY scripts/run_experiment.py --manifest $EFS/quality1000-20261119/manifest.json \
   --out /tmp/turboras-full1000 --count 1000 \
   --presets dense_s5 turboras_rr_50_s5 turboras_rr_35_s5 turboras_rr_25_s5 turboras_rr_15_s5
@@ -310,15 +305,14 @@ $PY scripts/evaluate_quality.py --manifest $EFS/quality1000-20261119/manifest.js
   --ref-dir $EFS/quality1000-20261119 --exp-dir /tmp/turboras-full1000 --count 1000 \
   --out results/full1000 \
   --presets dense_s5 turboras_rr_50_s5 turboras_rr_35_s5 turboras_rr_25_s5 turboras_rr_15_s5
-
-# 6. 生成全部 7 张图表与对比画廊，并导出 PDF
 $PY scripts/build_report_assets.py --results-dir results --ref-dir $EFS/quality1000-20261119 \
   --full-img-dir /tmp/turboras-full1000 --out results/report_assets
-$PY scripts/export_pdf.py --md docs/technical_report.md --out docs/technical_report.pdf
+$PY scripts/export_pdf.py --md docs/technical_report.md --out docs/technical_report.pdf \
+  --header "TurboRAS 主报告 · Lumina-Next-T2I 算法与系统联合优化"
 ```
 
 ### 6.3 主要文件位置
 
-- **源码 (`src/turboras/`)**：`config.py`（实验预设）｜`schedules.py`（动态与 4 桶渐进调度）｜`kernels/triton_ops.py`（6 个 Triton 融合核）｜`system_opt.py`（S1–S5 与分桶 CUDA Graph）｜`residual_cache.py`（残差缓存与 `contig_rr` 控制器）｜`pipeline.py`（零同步 GPU RoPE 补丁与 RAS 符号修复）
-- **数据 (`results/`)**：`verify/kernel_verification.json`｜`verify/e2e_verification.json`｜`waterfall/waterfall_report.json`｜`sensitivity/sensitivity_report.json`｜`full1000/quality_report.json`｜`report_assets/master_coco1000.json`｜`report_assets/master_ablation64.json`
-- **图表与报告**：`results/report_assets/fig1..fig7`｜`docs/technical_report.md`｜`docs/technical_report.pdf`
+- **核心源码 (`src/turboras/`)**：`config.py`（实验预设）｜`schedules.py`（动态与 4 桶渐进调度）｜`kernels/triton_ops.py`（6 个 Triton 融合核）｜`system_opt.py`（S1–S5 与分桶 CUDA Graph）｜`residual_cache.py`（残差缓存与 `contig_rr` 控制器）｜`pipeline.py`（零同步 GPU RoPE 补丁与 RAS 符号修复）
+- **评测数据 (`results/`)**：`verify/`｜`waterfall/`｜`sensitivity/`｜`ablation64/`｜`full1000/`｜`report_assets/`（汇总 JSON 与 `fig1..fig7`）
+- **报告文档 (`docs/`)**：`technical_report.md`｜`technical_report.pdf`（5 款 2026 跨模型独立报告见 `cross_model_2026_report.md` / `cross_model_2026_report.pdf`）

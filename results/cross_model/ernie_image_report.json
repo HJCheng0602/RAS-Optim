@@ -1,0 +1,296 @@
+{
+  "model_key": "ernie_image",
+  "repo": "baidu/ERNIE-Image",
+  "kind": "image",
+  "era": "New Shared-AdaLN DiT (2026-04)",
+  "arch": "Shared-AdaLN Single-Stream DiT + 3D-RoPE (50 steps)",
+  "gpu": "NVIDIA B300 SXM6 AC",
+  "num_steps": 50,
+  "height": 1024,
+  "width": 1024,
+  "num_frames": null,
+  "count": 12,
+  "configs": {
+    "dense_raw": {
+      "label": "Dense Raw (Diffusers)",
+      "mean_seconds": 11.620666916423943,
+      "median_seconds": 11.674598453450017,
+      "p90_seconds": 11.690347561985254,
+      "gpu_active_union_ms": 11245.904365999962,
+      "cpu_gap_ms": 428.6940874500542,
+      "cpu_gap_pct": 3.6720242598439756,
+      "kernel_count": 147705,
+      "peak_mem_gb": 31.64422607421875,
+      "lpips_mean": 0.0,
+      "lpips_ci95": [
+        0.0,
+        0.0
+      ],
+      "psnr_mean": 100.0,
+      "ssim_mean": 1.0,
+      "schedule": {},
+      "clip_mean": 29.725319643815357,
+      "clip_ci95": [
+        27.602018906424444,
+        31.72810551399986
+      ],
+      "temporal_diff_mae": 0.0,
+      "speedup_vs_raw": 1.0,
+      "speedup_vs_opt": 1.0
+    },
+    "dense_opt": {
+      "label": "Dense Opt (S1-S3)",
+      "mean_seconds": 11.58977677069682,
+      "median_seconds": 11.623561355983838,
+      "p90_seconds": 11.6684101435123,
+      "gpu_active_union_ms": 11264.570837000125,
+      "cpu_gap_ms": 358.9905189837136,
+      "cpu_gap_pct": 3.088472697732218,
+      "kernel_count": 138644,
+      "peak_mem_gb": 31.648367404937744,
+      "lpips_mean": 0.0,
+      "lpips_ci95": [
+        0.0,
+        0.0
+      ],
+      "psnr_mean": 100.0,
+      "ssim_mean": 1.0,
+      "schedule": {
+        "total_tokens": 4096,
+        "grid_shape": [
+          64,
+          64
+        ],
+        "num_steps": 50,
+        "mean_active_ratio_all_steps": 1.0,
+        "mean_active_ratio_sparse_steps": 1.0,
+        "unique_token_buckets": [
+          4096
+        ],
+        "num_unique_buckets": 1
+      },
+      "clip_mean": 29.725319643815357,
+      "clip_ci95": [
+        27.602018906424444,
+        31.72810551399986
+      ],
+      "speedup_vs_raw": 1.0026652925537982,
+      "speedup_vs_opt": 1.0
+    },
+    "drift_age_50": {
+      "label": "Drift+Age 50%",
+      "mean_seconds": 7.328638300532475,
+      "median_seconds": 7.31038909452036,
+      "p90_seconds": 7.468586770165712,
+      "gpu_active_union_ms": 6958.98031200002,
+      "cpu_gap_ms": 351.40878252034054,
+      "cpu_gap_pct": 4.806977822613376,
+      "kernel_count": 146312,
+      "peak_mem_gb": 36.228227615356445,
+      "lpips_mean": 0.10953320438663165,
+      "lpips_ci95": [
+        0.08664721613749862,
+        0.13277363025893768
+      ],
+      "psnr_mean": 20.966078411225357,
+      "ssim_mean": 0.8607959140139497,
+      "schedule": {
+        "total_tokens": 4096,
+        "grid_shape": [
+          64,
+          64
+        ],
+        "num_steps": 50,
+        "mean_active_ratio_all_steps": 0.583125,
+        "mean_active_ratio_sparse_steps": 0.5037202380952381,
+        "unique_token_buckets": [
+          1472,
+          1984,
+          2304,
+          2752,
+          4096
+        ],
+        "num_unique_buckets": 5
+      },
+      "clip_mean": 30.01861609518528,
+      "clip_ci95": [
+        28.006130177527666,
+        31.956529778738815
+      ],
+      "speedup_vs_raw": 1.5856515821744979,
+      "speedup_vs_opt": 1.5814365910041903
+    },
+    "bayer_rr_50": {
+      "label": "Bayer RR 50%",
+      "mean_seconds": 7.269987696839962,
+      "median_seconds": 7.3000300789717585,
+      "p90_seconds": 7.312256264057941,
+      "gpu_active_union_ms": 6958.055696000106,
+      "cpu_gap_ms": 341.97438297165263,
+      "cpu_gap_pct": 4.6845612863532375,
+      "kernel_count": 145560,
+      "peak_mem_gb": 36.22628974914551,
+      "lpips_mean": 0.11333442541460197,
+      "lpips_ci95": [
+        0.09243802774387101,
+        0.13449760385168094
+      ],
+      "psnr_mean": 20.470740897420907,
+      "ssim_mean": 0.8561629485639308,
+      "schedule": {
+        "total_tokens": 4096,
+        "grid_shape": [
+          64,
+          64
+        ],
+        "num_steps": 50,
+        "mean_active_ratio_all_steps": 0.583125,
+        "mean_active_ratio_sparse_steps": 0.5037202380952381,
+        "unique_token_buckets": [
+          1472,
+          1984,
+          2304,
+          2752,
+          4096
+        ],
+        "num_unique_buckets": 5
+      },
+      "clip_mean": 29.943198959032696,
+      "clip_ci95": [
+        28.091710569957893,
+        31.66785918797056
+      ],
+      "speedup_vs_raw": 1.5984438215040013,
+      "speedup_vs_opt": 1.5941948259052126
+    },
+    "turboras_rr_50": {
+      "label": "TurboRAS-RR 50%",
+      "mean_seconds": 7.260201271914411,
+      "median_seconds": 7.291972296894528,
+      "p90_seconds": 7.297045371658169,
+      "gpu_active_union_ms": 6960.214313000074,
+      "cpu_gap_ms": 331.7579838944539,
+      "cpu_gap_pct": 4.549633081241154,
+      "kernel_count": 145622,
+      "peak_mem_gb": 36.22625923156738,
+      "lpips_mean": 0.08952800401796897,
+      "lpips_ci95": [
+        0.06258909003032992,
+        0.11975087900646031
+      ],
+      "psnr_mean": 22.023373765469348,
+      "ssim_mean": 0.8860223779358165,
+      "schedule": {
+        "total_tokens": 4096,
+        "grid_shape": [
+          64,
+          64
+        ],
+        "num_steps": 50,
+        "mean_active_ratio_all_steps": 0.583125,
+        "mean_active_ratio_sparse_steps": 0.5037202380952381,
+        "unique_token_buckets": [
+          1472,
+          1984,
+          2304,
+          2752,
+          4096
+        ],
+        "num_unique_buckets": 5
+      },
+      "clip_mean": 29.648330062627792,
+      "clip_ci95": [
+        27.321066930890083,
+        31.78961096331477
+      ],
+      "speedup_vs_raw": 1.6005984519158845,
+      "speedup_vs_opt": 1.5963437288620461
+    },
+    "turboras_rr_35": {
+      "label": "TurboRAS-RR 35%",
+      "mean_seconds": 5.8299196028965525,
+      "median_seconds": 5.803212504601106,
+      "p90_seconds": 5.965220209932886,
+      "gpu_active_union_ms": 5473.0047880000075,
+      "cpu_gap_ms": 330.2077166010986,
+      "cpu_gap_pct": 5.6900848683258065,
+      "kernel_count": 145606,
+      "peak_mem_gb": 36.226255893707275,
+      "lpips_mean": 0.11292922062178452,
+      "lpips_ci95": [
+        0.08524468356433014,
+        0.14138799087765316
+      ],
+      "psnr_mean": 20.763837580301324,
+      "ssim_mean": 0.8594704726840062,
+      "schedule": {
+        "total_tokens": 4096,
+        "grid_shape": [
+          64,
+          64
+        ],
+        "num_steps": 50,
+        "mean_active_ratio_all_steps": 0.4521875,
+        "mean_active_ratio_sparse_steps": 0.3478422619047619,
+        "unique_token_buckets": [
+          1024,
+          1344,
+          1600,
+          1920,
+          4096
+        ],
+        "num_unique_buckets": 5
+      },
+      "clip_mean": 29.946047564347584,
+      "clip_ci95": [
+        27.818274646997452,
+        32.04545346399148
+      ],
+      "speedup_vs_raw": 1.9932808182552466,
+      "speedup_vs_opt": 1.9879822639301108
+    },
+    "turboras_rr_25": {
+      "label": "TurboRAS-RR 25%",
+      "mean_seconds": 4.826086944182559,
+      "median_seconds": 4.8118257380556315,
+      "p90_seconds": 4.928090990148485,
+      "gpu_active_union_ms": 4476.80684899988,
+      "cpu_gap_ms": 335.01888905575197,
+      "cpu_gap_pct": 6.962406938517413,
+      "kernel_count": 145600,
+      "peak_mem_gb": 36.226253509521484,
+      "lpips_mean": 0.13645106988648573,
+      "lpips_ci95": [
+        0.1077096028563877,
+        0.1652971447445452
+      ],
+      "psnr_mean": 19.483151326925686,
+      "ssim_mean": 0.8229754935848344,
+      "schedule": {
+        "total_tokens": 4096,
+        "grid_shape": [
+          64,
+          64
+        ],
+        "num_steps": 50,
+        "mean_active_ratio_all_steps": 0.36625,
+        "mean_active_ratio_sparse_steps": 0.24553571428571427,
+        "unique_token_buckets": [
+          704,
+          960,
+          1152,
+          1344,
+          4096
+        ],
+        "num_unique_buckets": 5
+      },
+      "clip_mean": 30.213772008816402,
+      "clip_ci95": [
+        28.35673931365212,
+        31.929492447525263
+      ],
+      "speedup_vs_raw": 2.407885943793797,
+      "speedup_vs_opt": 2.4014852829510915
+    }
+  }
+}

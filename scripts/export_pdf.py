@@ -16,7 +16,7 @@ CSS = """
     size: A4 portrait;
     margin: 18mm 14mm 18mm 14mm;
     @top-left {
-        content: "TurboRAS 技术报告 · Lumina-Next-T2I 稀疏推理算法与系统联合优化";
+        content: "__RUNNING_HEADER__";
         font-family: "Noto Sans CJK SC", "DejaVu Sans", sans-serif;
         font-size: 7.5pt;
         color: #64748b;
@@ -83,9 +83,23 @@ h3 {
     break-after: avoid;
 }
 
+h4 {
+    font-size: 9.2pt;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 9pt 0 4pt 0;
+    break-after: avoid;
+    page-break-after: avoid;
+}
+
 p {
     margin: 0 0 6.5pt 0;
     text-align: left;
+}
+
+p.keep-with-next {
+    break-after: avoid;
+    page-break-after: avoid;
 }
 
 ul, ol {
@@ -164,6 +178,10 @@ table {
     break-inside: avoid;
 }
 
+table.long-table {
+    break-inside: auto;
+}
+
 thead {
     display: table-header-group;
 }
@@ -231,6 +249,10 @@ figure.tall-gallery img {
     max-height: 172mm;
 }
 
+figure.model-gallery img {
+    max-height: 148mm;
+}
+
 figcaption {
     margin-top: 4.5pt;
     font-size: 8.2pt;
@@ -273,6 +295,7 @@ def _latex_inline_to_html(expr: str) -> str:
     s = s.replace(r"\ge", " ≥ ")
     s = s.replace(r"\le", " ≤ ")
     s = s.replace(r"\Delta", "Δ")
+    s = s.replace(r"\sigma", "σ")
     s = s.replace(r"\tau", "τ")
     s = s.replace(r"\bmod", " <span class=\"math-rm\">mod</span> ")
     s = re.sub(r"\\text\{([^}]+)\}", r'<span class="math-rm">\1</span>', s)
@@ -338,7 +361,12 @@ def _postprocess_html(html_body: str, md_dir: Path) -> str:
         src = src_m.group(1) if src_m else ""
         abs_src = (md_dir / src).resolve().as_uri() if src and not src.startswith(("http", "file:")) else src
         img_fixed = re.sub(r'src="[^"]*"', f'src="{abs_src}"', img_tag)
-        cls = ' class="tall-gallery"' if "fig6_" in src else ""
+        if "fig6_" in src or "fig10_" in src:
+            cls = ' class="tall-gallery"'
+        elif "gallery_" in src:
+            cls = ' class="model-gallery"'
+        else:
+            cls = ""
         caption = f"图 {fig_counter}：{alt}" if alt else f"图 {fig_counter}"
         return f"<figure{cls}>{img_fixed}<figcaption>{caption}</figcaption></figure>"
 
@@ -346,6 +374,23 @@ def _postprocess_html(html_body: str, md_dir: Path) -> str:
         r"<p>\s*(<img\b[^>]+/?>)\s*</p>",
         _img_to_figure,
         html_body,
+    )
+
+    # Allow tall tables (>= 12 rows) to split cleanly across pages with repeating headers
+    def _tag_long_table(match: re.Match) -> str:
+        tbl = match.group(0)
+        if len(re.findall(r"<tr\b", tbl)) >= 12:
+            return tbl.replace("<table>", '<table class="long-table">', 1)
+        return tbl
+
+    html_body = re.sub(r"<table>.*?</table>", _tag_long_table, html_body, flags=re.DOTALL)
+
+    # Keep short intro paragraphs glued to following small tables or figures
+    html_body = re.sub(
+        r"<p>((?:(?!</p>).){1,220})</p>(\s*<table>)",
+        r'<p class="keep-with-next">\1</p>\2',
+        html_body,
+        flags=re.DOTALL,
     )
 
     # Style italic parenthetical footnote paragraphs cleanly
@@ -358,8 +403,20 @@ def _postprocess_html(html_body: str, md_dir: Path) -> str:
     return html_body
 
 
-def build_pdf(md_path: Path, pdf_path: Path) -> None:
+def build_pdf(
+    md_path: Path,
+    pdf_path: Path,
+    title: str | None = None,
+    header: str | None = None,
+) -> None:
     raw_md = md_path.read_text(encoding="utf-8")
+    if title is None:
+        m = re.search(r"^#\s+(.+)$", raw_md, flags=re.MULTILINE)
+        title = m.group(1).strip() if m else "TurboRAS 技术报告"
+    if header is None:
+        header = "TurboRAS 技术报告 · 扩散模型稀疏推理算法与系统联合优化"
+    css_rendered = CSS.replace("__RUNNING_HEADER__", header.replace('"', '\\"'))
+
     md_with_math = _replace_math_outside_code(raw_md)
     html_body = markdown.markdown(
         md_with_math,
@@ -371,8 +428,8 @@ def build_pdf(md_path: Path, pdf_path: Path) -> None:
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8" />
-<title>TurboRAS 技术报告</title>
-<style>{CSS}</style>
+<title>{title}</title>
+<style>{css_rendered}</style>
 </head>
 <body>
 {html_body}
@@ -388,8 +445,10 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--md", type=Path, default=Path("docs/technical_report.md"))
     parser.add_argument("--out", type=Path, default=Path("docs/technical_report.pdf"))
+    parser.add_argument("--title", type=str, default=None)
+    parser.add_argument("--header", type=str, default=None)
     args = parser.parse_args()
-    build_pdf(args.md, args.out)
+    build_pdf(args.md, args.out, title=args.title, header=args.header)
 
 
 if __name__ == "__main__":
